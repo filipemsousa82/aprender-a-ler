@@ -175,7 +175,7 @@ function abrirAjustes() {
   let d = $("#dlg"); if (!d) { d = document.createElement("dialog"); d.id = "dlg"; document.body.appendChild(d); }
   const grupo = (k, ops) => `<div class="escolhas" data-k="${k}">${ops.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${String(AJ[k]) === String(v)}">${t}</button>`).join("")}</div>`;
   d.innerHTML = `<h2>Ajustes</h2>
-    <div class="campo"><b>Letra</b>${grupo("letra", [["manuscrita", "Manuscrita"], ["imprensa", "De imprensa"]])}</div>
+    <div class="campo"><b>Letra</b>${grupo("letra", [["manuscrita", "Cursiva"], ["imprensa", "De imprensa"]])}</div>
     <div class="campo"><b>Sílabas em duas cores</b>${grupo("cores", [[true, "Sim"], [false, "Não"]])}</div>
     <div class="campo"><b>Velocidade da voz</b>${grupo("voz", [[0.6, "Devagar"], [0.8, "Normal"], [1, "Depressa"]])}</div>
     <div class="campo"><b>Tamanho</b>${grupo("escala", [[1, "Normal"], [1.25, "Grande"], [1.5, "Muito grande"]])}</div>

@@ -2,8 +2,8 @@
 :root {
   --ardosia: #2b3138; --ardosia2: #353c44; --moldura: #8a5a33; --moldura2: #6e4626;
   --giz: #f4f1ea; --giz2: #a9adb3; --giz-amarelo: #f2d06b; --giz-verde: #9fd8a3; --giz-vermelho: #f29b8f; --giz-azul: #9cc7ef; --giz-silaba: #e6cf8c;
-  --texto: #f4f1ea; --f-ui: "Lexend", system-ui, sans-serif; --f-manuscrita: "Playwrite PT", cursive; --f-imprensa: "Andika", "Lexend", sans-serif;
-  --f-leitura: var(--f-manuscrita); --escala: 1;
+  --texto: #f4f1ea; --f-manuscrita: "Playwrite PT", cursive; --f-imprensa: "Andika", "Lexend", sans-serif;
+  --f-leitura: var(--f-manuscrita); --f-ui: var(--f-leitura); --escala: 1;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -15,14 +15,15 @@ body {
   background-attachment: fixed;
 }
 [hidden] { display: none !important; }
-button { font: inherit; color: inherit; cursor: pointer; }
+button, input, select, textarea { font: inherit; }
+button { color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--giz-amarelo); outline-offset: 3px; }
 
 .topo { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
   background: linear-gradient(var(--moldura), var(--moldura2)); box-shadow: 0 3px 0 rgba(0,0,0,.25); }
 .marca { text-decoration: none; color: var(--giz); }
-.giz { font-family: var(--f-manuscrita); font-size: 1.35rem; }
+.giz { font-family: var(--f-leitura); font-size: 1.35rem; }
 .btn-topo { background: rgba(0,0,0,.18); border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 8px 14px; min-height: 44px; }
 
 main { max-width: 1100px; margin: 0 auto; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 60px max(16px, env(safe-area-inset-left, 0px)); outline: none; }
@@ -31,7 +32,7 @@ h1, h2 { font-weight: 500; }
 
 /* Início */
 .capa { text-align: center; margin: 8px 0 24px; }
-.capa h1 { font-family: var(--f-manuscrita); font-weight: 400; font-size: clamp(2rem, 6vw, 3.2rem); margin: 10px 0 4px; }
+.capa h1 { font-family: var(--f-leitura); font-weight: 400; font-size: clamp(2rem, 6vw, 3.2rem); margin: 10px 0 4px; }
 .capa p { color: var(--giz2); margin: 4px 0; }
 .licoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
 .cartao-licao { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 10px; min-height: 140px; border-radius: 16px;
@@ -113,8 +114,8 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .passos i.feito { background: var(--giz2); } .passos i.agora { background: var(--giz-amarelo); border-color: var(--giz-amarelo); }
 .aula { min-height: 46vh; display: grid; place-items: center; text-align: center; padding: 10px 0; }
 .aula-tit { display: grid; gap: 10px; }
-.num-licao { font-family: var(--f-manuscrita); font-size: clamp(2.6rem, 9vw, 4.4rem); }
-.giz-grande { font-family: var(--f-manuscrita); font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight: 400; margin: 6px 0; }
+.num-licao { font-family: var(--f-leitura); font-size: clamp(2.6rem, 9vw, 4.4rem); }
+.giz-grande { font-family: var(--f-leitura); font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight: 400; margin: 6px 0; }
 .legenda { text-align: center; color: var(--giz2); min-height: 3em; max-width: 60ch; margin: 6px auto; font-size: 1rem; }
 .aula-barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .letras-soltas { display: flex; flex-wrap: wrap; gap: 6vw; justify-content: center; }
@@ -128,7 +129,7 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .mao.grande { width: clamp(150px, 30vw, 220px); }
 .mao img { width: 100%; height: 100%; object-fit: cover; }
 .mao b { font-family: var(--f-leitura); font-weight: 400; color: #2b3138; font-size: calc(3.2rem * var(--escala)); }
-.mao img + b { position: absolute; left: 8px; top: 2px; font-family: var(--f-imprensa); font-size: 1.4rem; }
+.mao img + b { position: absolute; left: 8px; top: 2px; font-family: var(--f-leitura); font-size: 1.4rem; }
 .maos-par { display: flex; gap: 6px; }
 .jogo-aula { align-content: start; gap: 10px; }
 #palco { display: grid; justify-items: center; gap: 18px; width: 100%; }
@@ -149,6 +150,6 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .estrelas-festa { display: flex; flex-wrap: wrap; justify-content: center; gap: 4vw; font-size: clamp(3rem, 10vw, 5.5rem); }
 .estrelas-festa span { animation: aparecer .5s ease-out both; animation-delay: var(--d); }
 .saidas { display: flex; gap: 10vw; justify-content: center; align-items: end; flex-wrap: wrap; }
-.saida { display: grid; justify-items: center; gap: 8px; width: 150px; background: none; border: none; color: var(--giz); text-decoration: none; font-family: var(--f-manuscrita); font-size: 1.4rem; }
+.saida { display: grid; justify-items: center; gap: 8px; width: 150px; background: none; border: none; color: var(--giz); text-decoration: none; font-family: var(--f-leitura); font-size: 1.4rem; }
 .saida:last-child svg { width: 90px; }
 .casa .s0, .casa .s1 { color: #fff; }

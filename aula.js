@@ -75,7 +75,7 @@ async function narrar(lista, aoTocar) {
 // ---------- Desenhos (feitos para a app) ----------
 const SVG_SETA = `<svg viewBox="0 0 150 120" aria-hidden="true"><rect x="66" y="40" width="10" height="78" rx="3" fill="#7a5230"/>
   <path d="M10 18h104l26 20-26 20H10z" fill="#c8945a" stroke="#6e4626" stroke-width="4" stroke-linejoin="round"/>
-  <text x="68" y="45" text-anchor="middle" font-family="Playwrite PT, cursive" font-size="17" fill="#3b2614">Clica aqui!</text></svg>`;
+  <text x="68" y="45" text-anchor="middle" style="font-family: var(--f-leitura)" font-size="17" fill="#3b2614">Clica aqui!</text></svg>`;
 const SVG_CORNETA = `<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M18 34h18l52-24v70L36 56H18z" fill="#f7d34a" stroke="#2b3138" stroke-width="4" stroke-linejoin="round"/>
   <rect x="8" y="34" width="12" height="22" rx="3" fill="#2b3138"/><path d="M98 30q10 15 0 30M106 22q16 23 0 46" fill="none" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round"/></svg>`;
 const SVG_PORTA = `<svg viewBox="0 0 90 120" aria-hidden="true"><rect x="10" y="8" width="60" height="106" fill="#3f68b0" stroke="#f4f1ea" stroke-width="4"/>
