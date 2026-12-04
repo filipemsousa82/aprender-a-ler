@@ -38,7 +38,7 @@ h1, h2 { font-weight: 500; }
   border: 2px dashed rgba(244,241,234,.35); background: rgba(255,255,255,.03); text-decoration: none; color: var(--giz); text-align: center; }
 .cartao-licao:hover { background: rgba(255,255,255,.07); border-style: solid; }
 .cartao-licao .num { font-size: .8rem; color: var(--giz2); letter-spacing: .1em; text-transform: uppercase; }
-.cartao-licao .letra { font-family: var(--f-leitura); font-size: 2.4rem; line-height: 1.2; min-height: 3rem; }
+.cartao-licao .letra { font-family: var(--f-leitura); font-size: calc(2.4rem * var(--escala)); line-height: 1.2; min-height: 3rem; }
 .cartao-licao .tit { font-size: .95rem; }
 .estrelas { color: var(--giz-amarelo); letter-spacing: 2px; min-height: 1.2em; }
 
@@ -48,7 +48,7 @@ h1, h2 { font-weight: 500; }
 .licao-cab h1 { margin: 6px 0; font-size: 1.4rem; }
 .nota { color: var(--giz2); margin: 4px 0 16px; max-width: 70ch; }
 .letras { display: flex; flex-wrap: wrap; gap: 28px; align-items: baseline; justify-content: center; margin: 10px 0 20px; }
-.letras .grande { font-family: var(--f-manuscrita); font-size: clamp(4rem, 14vw, 7rem); line-height: 1.3; }
+.letras .grande { font-family: var(--f-leitura); font-size: calc(clamp(4rem, 14vw, 7rem) * var(--escala)); line-height: 1.3; }
 .letras .imprensa { font-family: var(--f-imprensa); font-size: clamp(2.6rem, 9vw, 4.5rem); color: var(--giz2); }
 .barra { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 12px 0 22px; }
 .btn { border: 2px solid rgba(244,241,234,.5); background: rgba(255,255,255,.04); border-radius: 14px; padding: 10px 16px; min-height: 48px; font-size: 1rem; }
@@ -87,6 +87,8 @@ h1, h2 { font-weight: 500; }
 
 /* Ajustes */
 dialog { background: var(--ardosia2); color: var(--texto); border: 3px solid var(--moldura); border-radius: 18px; padding: 20px; width: min(460px, calc(100vw - 32px)); }
+dialog.sem-modal { position: fixed; inset: 0; margin: auto; height: fit-content; max-height: calc(100vh - 32px); overflow: auto; z-index: 50; box-shadow: 0 0 0 100vmax rgba(0,0,0,.55); }
+dialog:not([open]) { display: none; }
 dialog::backdrop { background: rgba(0,0,0,.55); }
 dialog h2 { margin: 0 0 12px; }
 .campo { display: grid; gap: 6px; margin: 14px 0; }
@@ -117,15 +119,15 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .aula-barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .letras-soltas { display: flex; flex-wrap: wrap; gap: 6vw; justify-content: center; }
 .letra-solta, .vogal-grande { background: none; border: none; color: var(--giz); font-family: var(--f-leitura); line-height: 1.3; border-radius: 18px; padding: 0 16px; }
-.letra-solta { font-size: clamp(3.4rem, 12vw, 6rem); transform: rotate(var(--r, 0deg)); }
+.letra-solta { font-size: calc(clamp(3.4rem, 12vw, 6rem) * var(--escala)); transform: rotate(var(--r, 0deg)); }
 .vogal-cena { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6vw; }
-.vogal-grande { font-size: clamp(7rem, 26vw, 13rem); }
-.palavra-aula { font-size: clamp(5rem, 20vw, 10rem); }
+.vogal-grande { font-size: min(calc(clamp(7rem, 26vw, 13rem) * var(--escala)), 40vw); }
+.palavra-aula { font-size: min(calc(clamp(5rem, 20vw, 10rem) * var(--escala)), 34vw); }
 .letra-solta.a-falar, .vogal-grande.a-falar, .corneta.a-falar { background: rgba(255,255,255,.09); }
 .mao { position: relative; display: grid; place-items: center; width: 120px; aspect-ratio: 5/6; border-radius: 12px; background: var(--cor); overflow: hidden; box-shadow: 0 4px 0 rgba(0,0,0,.25); }
 .mao.grande { width: clamp(150px, 30vw, 220px); }
 .mao img { width: 100%; height: 100%; object-fit: cover; }
-.mao b { font-family: var(--f-leitura); font-weight: 400; color: #2b3138; font-size: 3.2rem; }
+.mao b { font-family: var(--f-leitura); font-weight: 400; color: #2b3138; font-size: calc(3.2rem * var(--escala)); }
 .mao img + b { position: absolute; left: 8px; top: 2px; font-family: var(--f-imprensa); font-size: 1.4rem; }
 .maos-par { display: flex; gap: 6px; }
 .jogo-aula { align-content: start; gap: 10px; }
@@ -133,13 +135,13 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .botao-encarnado { width: 130px; height: 130px; border-radius: 50%; border: 10px solid #c9ccd1; background: radial-gradient(circle at 40% 35%, #ff7a6b, #d1261b 55%, #8e140c); box-shadow: 0 10px 0 #6f7379, 0 14px 20px rgba(0,0,0,.5); cursor: pointer; }
 .botao-encarnado:active { transform: translateY(6px); box-shadow: 0 4px 0 #6f7379; }
 .escolhas-jogo { display: flex; flex-wrap: wrap; gap: 14px 6vw; justify-content: center; }
-.escolha { background: none; border: 2px dashed transparent; border-radius: 14px; color: var(--giz); font-family: var(--f-leitura); font-size: clamp(3rem, 11vw, 5rem); line-height: 1.3; padding: 0 14px; min-width: 80px; }
+.escolha { background: none; border: 2px dashed transparent; border-radius: 14px; color: var(--giz); font-family: var(--f-leitura); font-size: calc(clamp(3rem, 11vw, 5rem) * var(--escala)); line-height: 1.3; padding: 0 14px; min-width: 80px; }
 .escolha:not(:disabled):hover { border-color: rgba(244,241,234,.4); }
 .escolha:disabled { opacity: .55; cursor: default; }
 .corneta { width: 120px; background: none; border: none; border-radius: 16px; padding: 6px; animation: chamar 1.6s ease-in-out infinite; }
 .corneta svg { width: 100%; display: block; }
 .tabuleiro { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
-.casa { min-width: 74px; height: 80px; padding: 0 8px; background: var(--cor); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: var(--f-leitura); font-size: 2.6rem; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+.casa { min-width: 74px; height: 80px; padding: 0 8px; background: var(--cor); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: var(--f-leitura); font-size: calc(2.6rem * var(--escala)); color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25); box-shadow: 0 4px 0 rgba(0,0,0,.25); }
 .casa.cheia { animation: aparecer .4s ease-out; }
 @keyframes aparecer { from { transform: scale(.6); } }
 .estrelas-jogo { color: var(--giz-amarelo); font-size: 1.8rem; letter-spacing: 4px; min-height: 1.2em; }

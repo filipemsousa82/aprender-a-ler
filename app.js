@@ -185,14 +185,23 @@ function abrirAjustes() {
       const k = b.parentElement.dataset.k, v = b.dataset.v; AJ[k] = v === "true" ? true : v === "false" ? false : isNaN(+v) ? v : +v;
       guardar("ler:ajustes", AJ); aplicarAjustes(); $$("button", b.parentElement).forEach((x) => x.setAttribute("aria-pressed", x === b));
     }
-    if (e.target.id === "b-fechar") d.close();
+    if (e.target.id === "b-fechar") fecharAjustes(d);
   };
-  d.showModal();
+  // Safari antigo (iPad < iOS 15.4) não tem <dialog>.showModal: abre-se à mão
+  if (typeof d.showModal === "function") { try { d.showModal(); return; } catch (e) {} }
+  d.classList.add("sem-modal"); d.setAttribute("open", "");
 }
+
+function fecharAjustes(d) {
+  if (typeof d.close === "function" && !d.classList.contains("sem-modal")) d.close();
+  else { d.removeAttribute("open"); d.classList.remove("sem-modal"); }
+  avisar("Ajustes guardados.");
+}
+addEventListener("keydown", (e) => { const d = $("#dlg"); if (e.key === "Escape" && d && d.classList.contains("sem-modal")) fecharAjustes(d); });
 
 // ---------- Arranque ----------
 aplicarAjustes();
 if ("speechSynthesis" in window) { escolherVoz(); speechSynthesis.onvoiceschanged = escolherVoz; }
-$("#b-ajustes").onclick = abrirAjustes;
+$("#b-ajustes").addEventListener("click", abrirAjustes);
 addEventListener("hashchange", () => { rota(); scrollTo(0, 0); });
 rota();
