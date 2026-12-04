@@ -48,9 +48,10 @@ const melhor = (lic) => Math.max(0, ...Object.values(PROG[lic] || {}));
 
 // ---------- Rotas ----------
 function rota() {
-  speechSynthesis && speechSynthesis.cancel();
+  pararSons();
   const h = location.hash.slice(1);
   let m;
+  if ((m = h.match(/^aula-(\d+)$/))) return vAula(+m[1]);
   if ((m = h.match(/^licao-(\d+)$/))) return vLicao(+m[1]);
   if ((m = h.match(/^(ouvir|montar|ler)-(\d+)$/))) return vJogo(m[1], +m[2]);
   return vInicio();
@@ -58,8 +59,9 @@ function rota() {
 
 function vInicio() {
   $("#vista").innerHTML = `<section class="capa">
-      <h1>Aprender a Ler</h1>
+      <h1>Vamos aprender a ler</h1>
       <p>Pela <b>Cartilha Maternal</b> de João de Deus, uma lição de cada vez.</p>
+      <button class="seta seta-capa pronta" id="b-comecar" aria-label="Começar a 1.ª lição">${SVG_SETA}</button>
       <p>Toca numa palavra para a ouvir.</p>
     </section>
     <nav class="licoes" aria-label="Lições">${LICOES.map((l) => `<a class="cartao-licao" href="#licao-${l.n}">
@@ -68,6 +70,10 @@ function vInicio() {
       <span class="tit">${esc(l.titulo)}</span>
       <span class="estrelas" aria-label="${melhor(l.n)} de 3 estrelas">${melhor(l.n) ? estrelas(melhor(l.n)) : ""}</span></a>`).join("")}</nav>
     <p class="rodape">O progresso fica guardado só neste aparelho.</p>`;
+  $("#b-comecar").onclick = async () => {
+    desbloquearAudio();
+    if (await narrar(["01"])) location.hash = "aula-1";
+  };
 }
 
 function vLicao(n) {
@@ -85,12 +91,14 @@ function vLicao(n) {
     <h1>${l.n}.ª lição · ${esc(l.titulo)}</h1>
     <p class="nota">${esc(l.nota)}</p>
     ${letraHtml}
+    ${n === 1 ? `<div class="barra"><button class="btn principal grande-aula" id="b-aula">▶ Começar a aula (com voz gravada e jogos)</button></div>` : ""}
     <div class="barra">
       <button class="btn" id="b-tudo">🔊 Ouvir tudo</button>
       ${temJogos ? `<a class="btn principal" href="#ouvir-${n}">👂 Ouve e escolhe</a><a class="btn principal" href="#montar-${n}">🧩 Monta a palavra</a><a class="btn principal" href="#ler-${n}">📖 Lê sozinho</a>` : ""}
     </div>
     ${corpo}`;
   $("#vista").onclick = (e) => { const b = e.target.closest("[data-f]"); if (b) falar(b.dataset.f, b); };
+  if ($("#b-aula")) $("#b-aula").onclick = () => { desbloquearAudio(); location.hash = "aula-1"; };
   $("#b-tudo").onclick = () => {
     const itens = $$("[data-f]"); let i = 0;
     const prox = () => { if (i >= itens.length || !location.hash.endsWith(`licao-${n}`)) return; const el = itens[i++]; el.scrollIntoView({ block: "nearest" });
@@ -145,7 +153,7 @@ function vJogo(tipo, n) {
         const b = e.target.closest(".peca"); if (!b || b.disabled) return;
         const x = pecas[+b.dataset.j];
         if (x.s === sil[feitas]) {
-          b.disabled = true; $("#mont").insertAdjacentHTML("beforeend", `<span class="s${feitas % 2}" style="color:var(${feitas % 2 && AJ.cores ? "--giz2" : "--giz"})">${esc(x.s)}</span>`); falar(x.s); feitas++;
+          b.disabled = true; $("#mont").insertAdjacentHTML("beforeend", `<span class="s${feitas % 2}" style="color:var(${feitas % 2 && AJ.cores ? "--giz-silaba" : "--giz"})">${esc(x.s)}</span>`); falar(x.s); feitas++;
           if (feitas === sil.length) { res[i] = erros === 0; setTimeout(() => { falar(palavra); setTimeout(() => ronda(i + 1), 1200); }, 500); }
         } else { erros++; b.animate([{ transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "none" }], { duration: 250 }); }
       };
